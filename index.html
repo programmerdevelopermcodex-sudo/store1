@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر إلكتروني بسيط</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>مرحبا بكم في متجري</h1>
+    </header>
+    <main style="position:relative;min-height:80vh;">
+        <div style="position:fixed;top:90px;right:10px;z-index:900;background:linear-gradient(135deg,#e0f7fa 60%,#fff 100%);border-radius:18px;box-shadow:0 4px 18px rgba(76,175,80,0.13);padding:1.3rem 1.2rem;width:260px;height:140px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;margin-top:40px;margin-right: 20px;"margin-bottom: 600px;>
+            <h3 style="margin:0 0 0.3rem 0;color:#388e3c;font-size:1.15em;">زياد ابراهيم</h3>
+            <p style="margin:0 0 0.2rem 0;font-size:1em;color:#333;">المؤسس والمدير التنفيذي و SEO<br>شركة بيتستا</p>
+            <button style="margin:0;font-size:0.95em;color:#fff;background:#4CAF50;border:none;border-radius:8px;padding:0.4em 1em;cursor:pointer;" onclick="window.location.href='tel:+201228856616'">📞 +201228856616</button>
+        </div>
+        <!-- خلفية شعار بيتستا في منتصف يسار الشاشة -->
+            <img src="imges/lego.png" alt="Baitista Logo" style="position:absolute;left:5%;top:50%;transform:translateY(-50%);max-width:350px;opacity:0.7;filter:contrast(1.3) brightness(0.65);z-index:0;pointer-events:none;" />
+        <!-- ...existing code... -->
+        <button id="show-cart-btn" style="position:fixed;top:1rem;left:1rem;z-index:1000;background:#fff;border-radius:50%;width:56px;height:56px;box-shadow:0 2px 8px rgba(0,0,0,0.15);border:none;cursor:pointer;">
+            <img src="https://cdn-icons-png.flaticon.com/512/1170/1170678.png" alt="سلة المشتريات" style="width:32px;height:32px;vertical-align:middle;">
+        </button>
+        <button id="show-sections-btn" style="position:fixed;top:1rem;right:1rem;z-index:1000;background:#fff;border-radius:12px;width:56px;height:56px;box-shadow:0 2px 8px rgba(0,0,0,0.15);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+            <img src="https://cdn-icons-png.flaticon.com/512/56/56763.png" alt="الأقسام" style="width:32px;height:32px;">
+        </button>
+        <div id="sections-panel" style="display:none;position:fixed;top:80px;right:20px;z-index:1001;background:#fff;box-shadow:0 2px 16px rgba(0,0,0,0.18);border-radius:12px;padding:1rem;min-width:180px;max-width:90vw;">
+            <h3 style="margin-top:0;">الأقسام</h3>
+            <ul style="list-style:none;padding:0;margin:0;">
+                <li><a href="#" style="text-decoration:none;color:#333;display:block;padding:0.5rem 0;">إلكترونيات</a></li>
+                <li><a href="#" style="text-decoration:none;color:#333;display:block;padding:0.5rem 0;">ملابس</a></li>
+                <li><a href="#" style="text-decoration:none;color:#333;display:block;padding:0.5rem 0;">إكسسوارات></li>
+                <li><a href="product-card" style="text-decoration:none;color:#333;display:block;padding:0.5rem 0;">الأدوات المنزلية</a></li>
+                <li><a href="#" style="text-decoration:none;color:#333;display:block;padding:0.5rem 0;">عروض خاصة</a></li>
+            </ul>
+            <button onclick="document.getElementById('sections-panel').style.display='none'" style="margin-top:0.5rem;">إغلاق</button>
+        </div>
+
+       
+                <aside class="cart" id="cart-panel" style="display:none;position:fixed;top:80px;left:20px;z-index:1001;background:#fff;box-shadow:0 2px 16px rgba(0,0,0,0.18);border-radius:12px;padding:1rem;min-width:260px;max-width:90vw;">
+            <h2>سلة المشتريات</h2>
+            <ul id="cart-items"></ul>
+            <p id="cart-total">الإجمالي: 0 جنيه</p>
+            <button onclick="clearCart()">إفراغ السلة</button>
+            <div class="payment">
+                <h3>بوابات الدفع</h3>
+                <button onclick="pay('paypal')">PayPal</button>
+                <button onclick="pay('card')">بطاقة بنكية</button>
+                <button onclick="pay('wallet')">المحافظ الذكية</button>
+                <button onclick="pay('cod')">الدفع عند الاستلام</button>
+            </div>
+            <button onclick="confirmOrder()" style="margin-top:1rem;background:#25D366">تأكيد الطلب وإرسال للواتساب</button>
+            <button onclick="document.getElementById('cart-panel').style.display='none'" style="margin-top:0.5rem;">إغلاق</button>
+        </aside>
+    </main>
+     <section class="product-card" id ="product-card">
+         <h2 class="title">"الأدوات المنزلية"</h2>
+          <div class="content">
+           <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>'
+            
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon">
+                   <img src="imges/طقم بولات كوستا ( الوطنيه ).jpeg" alt="" srcset="" width="300px"height="300px">
+                </div>
+                <div class="info">
+                    <h3 style="color: rgb(117, 185, 185);">طقم بولات كوستا ( الوطنيه )</h3>
+                    <p> طقم بولات كوستا ( الوطنيه ) <br> 
+وطنيه يعني خامه مضمونه 
+ مكون من: <br> عدد 5 قطع مقاسات مختلفه
+ <br>
+ مقاس ( 600 ملى )
+ مقاس ( لتر )
+ <br>
+ مقاس ( 1.5 لتر )
+ مقاس ( 2 لتر )
+ <br>
+ مقاس ( 3 لتر )</p>
+                </div>
+            </div>
+
+             <div class="card">
+                <div class="icon">
+                   <i class="fa-solid fa-code"></i>
+                </div>
+                <div class="info">
+                    <h3>Developer</h3>
+                    <p>Front-end website developer</p>
+                </div>
+            </div>
+
+                <div class="card">
+                    <div class="icon">
+                    <i class="fa-solid fa-code"></i>
+                    </div>
+                    <div class="info">
+                        <h3>Developer</h3>
+                        <p>Front-end website developer</p>
+                    </div>
+
+
+        <div>
+            </section>
+    <script src="script.js"></script>
+</body>
+</html>
